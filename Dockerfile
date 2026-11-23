@@ -26,6 +26,8 @@ WORKDIR /var/www/html
 RUN apk add --no-cache \
     bash \
     curl \
+    nginx \
+    supervisor \
     libpng \
     libjpeg-turbo \
     freetype \
@@ -70,11 +72,16 @@ RUN tr -d '\r' < /usr/local/bin/docker-entrypoint.sh > /usr/local/bin/docker-ent
     && mv /usr/local/bin/docker-entrypoint-clean.sh /usr/local/bin/docker-entrypoint.sh \
     && chmod +x /usr/local/bin/docker-entrypoint.sh
 
+# Setup Nginx & Supervisor for Cloud Run single-container HTTP serving
+COPY docker/nginx/cloudrun.conf /etc/nginx/http.d/default.conf
+COPY docker/supervisord.conf /etc/supervisord.conf
+RUN mkdir -p /run/nginx /var/log/supervisor
+
 # Set directory permissions for web server
 RUN chown -R www-data:www-data /var/www/html/storage /var/www/html/bootstrap/cache \
     && chmod -R 775 /var/www/html/storage /var/www/html/bootstrap/cache
 
-EXPOSE 9000
+EXPOSE 8080
 
 ENTRYPOINT ["/usr/local/bin/docker-entrypoint.sh"]
-CMD ["php-fpm"]
+CMD ["/usr/bin/supervisord", "-c", "/etc/supervisord.conf"]

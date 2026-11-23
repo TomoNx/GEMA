@@ -1,0 +1,169 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 1120" width="100%" height="100%" style="background-color: #0f172a; font-family: 'Segoe UI', Arial, sans-serif;">
+  <defs>
+    <style>
+      .tier-title { font-weight: bold; font-size: 16px; fill: #38bdf8; letter-spacing: 0.5px; }
+      .box-title { font-weight: bold; font-size: 14px; fill: #f8fafc; }
+      .box-desc { font-size: 12px; fill: #94a3b8; line-height: 1.4; }
+      .tag-prod { font-size: 11px; font-weight: bold; fill: #22c55e; }
+      .tag-staging { font-size: 11px; font-weight: bold; fill: #eab308; }
+      .arrow-text { font-size: 11px; font-weight: bold; fill: #38bdf8; }
+    </style>
+    <marker id="arr-cyan" viewBox="0 0 10 10" refX="6" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#38bdf8" />
+    </marker>
+    <marker id="arr-green" viewBox="0 0 10 10" refX="6" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#22c55e" />
+    </marker>
+    <marker id="arr-yellow" viewBox="0 0 10 10" refX="6" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#eab308" />
+    </marker>
+  </defs>
+
+  <!-- Canvas Header -->
+  <text x="50" y="40" font-size="22" font-weight="bold" fill="#ffffff">Arsitektur Cloud Sistem GEMA: Multi-Tier, Multi-Environment (Staging &amp; Production) &amp; CI/CD</text>
+  <text x="50" y="65" font-size="13" fill="#64748b">Standar Arsitektur Rekayasa Cloud Computing Berbasis Google Cloud Platform (GCP) &amp; GitHub Actions</text>
+
+  <!-- ================= TIER 1: CLIENT LAYER ================= -->
+  <rect x="50" y="85" width="1500" height="120" rx="8" fill="#1e293b" stroke="#334155" stroke-width="2" />
+  <text x="75" y="115" class="tier-title">1. CLIENT LAYER (Mobile Web Browser &amp; Field Users)</text>
+  <text x="75" y="135" class="box-desc">Pengguna Lapangan di Makkah &amp; Madinah (Koneksi Seluler Saudi: STC / Mobily / Zain) • Protokol: HTTPS (Port 443) &amp; WebRTC SRTP (UDP)</text>
+
+  <!-- Mutawwif Box -->
+  <rect x="75" y="145" width="440" height="50" rx="6" fill="#0f172a" stroke="#38bdf8" stroke-width="1.5" />
+  <text x="90" y="166" class="box-title">🎙️ Mutawwif / Tour Leader (Publisher)</text>
+  <text x="90" y="184" class="box-desc">Kirim Audio Doa (WebRTC SRTP UDP) • Panel Kontrol Room &amp; Naskah Doa</text>
+
+  <!-- QR Access Banner -->
+  <rect x="535" y="145" width="410" height="50" rx="6" fill="#0f172a" stroke="#64748b" stroke-width="1" />
+  <text x="550" y="166" font-size="12" font-weight="bold" fill="#38bdf8">Zero-Friction Guest Access:</text>
+  <text x="550" y="184" class="box-desc">Jemaah cukup scan QR Code fisik Mutawwif tanpa login/unduh app.</text>
+
+  <!-- Jemaah Box -->
+  <rect x="965" y="145" width="560" height="50" rx="6" fill="#0f172a" stroke="#38bdf8" stroke-width="1.5" />
+  <text x="980" y="166" class="box-title">🎧 Jemaah Umrah &amp; Haji (Subscriber)</text>
+  <text x="980" y="184" class="box-desc">Terima Audio Siaran Sub-200ms • Polling Teks Doa Aktif (HTTPS) • Interkom PTT Darurat</text>
+
+
+  <!-- Connecting Arrow Tier 1 -> Tier 2 -->
+  <line x1="800" y1="205" x2="800" y2="235" stroke="#38bdf8" stroke-width="2" marker-end="url(#arr-cyan)" />
+  <text x="815" y="224" class="arrow-text">HTTPS / WebRTC</text>
+
+
+  <!-- ================= TIER 2: CLOUD INFRASTRUCTURE LAYER ================= -->
+  <rect x="50" y="240" width="1500" height="370" rx="8" fill="#1e293b" stroke="#334155" stroke-width="2" />
+  <text x="75" y="270" class="tier-title">2. CLOUD INFRASTRUCTURE &amp; NETWORK LAYER (Google Cloud Platform — Region: asia-southeast2 Jakarta)</text>
+  <text x="75" y="290" class="box-desc">Perimeter Keamanan Ingress, Virtual Private Cloud (vpc-gema-prod), dan Real-Time Media Relay</text>
+
+  <!-- Ingress Sub-container -->
+  <rect x="75" y="305" width="310" height="285" rx="6" fill="#0f172a" stroke="#475569" stroke-width="1.5" />
+  <text x="90" y="330" font-weight="bold" font-size="13" fill="#a855f7">🛡️ Perimeter Ingress &amp; Edge</text>
+  <text x="90" y="355" class="box-title">Google Cloud Armor</text>
+  <text x="90" y="373" class="box-desc">• WAF OWASP Top 10 Core Ruleset</text>
+  <text x="90" y="391" class="box-desc">• Rate Limiting: 20 &amp; 60 req/min</text>
+  <text x="90" y="409" class="box-desc">• Mitigasi DDoS L3/L4 &amp; Geo-Filter</text>
+  <line x1="90" y1="422" x2="365" y2="422" stroke="#334155" />
+  <text x="90" y="442" class="box-title">HTTPS Load Balancer &amp; Cloud CDN</text>
+  <text x="90" y="460" class="box-desc">• Global Anycast Virtual IP</text>
+  <text x="90" y="478" class="box-desc">• Terminasi SSL/TLS 1.3 &amp; HTTP/2</text>
+  <text x="90" y="496" class="box-desc">• Serverless NEG Routing Backend</text>
+  <text x="90" y="514" class="box-desc">• Cache Hit Aset Statis Vite (CSS/JS)</text>
+
+  <!-- Custom VPC Sub-container -->
+  <rect x="405" y="305" width="670" height="285" rx="6" fill="#0f172a" stroke="#eab308" stroke-width="1.5" />
+  <text x="420" y="330" font-weight="bold" font-size="13" fill="#eab308">🏢 Custom VPC: vpc-gema-prod (10.10.0.0/16)</text>
+
+  <!-- VPC Subnet 1: Connector -->
+  <rect x="420" y="345" width="310" height="110" rx="4" fill="#1e293b" stroke="#64748b" />
+  <text x="435" y="368" font-size="12" font-weight="bold" fill="#38bdf8">Subnet VPC Connector (10.10.30.0/28)</text>
+  <text x="435" y="388" class="box-desc">• Serverless VPC Access Connector</text>
+  <text x="435" y="406" class="box-desc">• Instans internal e2-micro</text>
+  <text x="435" y="424" class="box-desc">• Jembatan Egress Privat Cloud Run ke DB</text>
+
+  <!-- VPC Subnet 2: Database -->
+  <rect x="745" y="345" width="315" height="230" rx="4" fill="#1e293b" stroke="#22c55e" stroke-width="1.5" />
+  <text x="760" y="368" font-size="12" font-weight="bold" fill="#22c55e">Subnet Database Privat (10.10.20.0/24)</text>
+  <text x="760" y="388" class="box-title">Google Cloud SQL for MySQL 8.0</text>
+  <text x="760" y="406" class="box-desc">• IP Privat Internal: 10.10.20.5 (Port 3306)</text>
+  <text x="760" y="424" class="box-desc" fill="#ef4444" font-weight="bold">🔒 IP Publik: NONAKTIF (Isolasi Total)</text>
+  <text x="760" y="444" class="box-desc">• Tier: db-f1-micro, 20 GB SSD Persisten</text>
+  <line x1="760" y1="455" x2="1045" y2="455" stroke="#334155" />
+  <text x="760" y="475" font-size="11" font-weight="bold" fill="#38bdf8">Multi-Environment Database Schemas:</text>
+  <text x="760" y="495" class="tag-prod">1. Database: gema_prod (Data Operasional Live)</text>
+  <text x="760" y="515" class="tag-staging">2. Database: gema_staging (Data Sandbox / QA)</text>
+  <text x="760" y="535" class="box-desc">• Kueri diamankan lewat mTLS internal VPC</text>
+  <text x="760" y="553" class="box-desc">• Backup harian otomatis (02.00 WIB) &amp; PITR</text>
+
+  <!-- VPC Subnet 3: NAT & Storage -->
+  <rect x="420" y="465" width="310" height="110" rx="4" fill="#1e293b" stroke="#64748b" />
+  <text x="435" y="488" font-size="12" font-weight="bold" fill="#38bdf8">Cloud NAT &amp; Cloud Storage</text>
+  <text x="435" y="508" class="box-desc">• Subnet Publik (10.10.10.0/24) via Cloud NAT</text>
+  <text x="435" y="526" class="box-desc">• Egress Gateway ke API eksternal LiveKit</text>
+  <text x="435" y="544" class="box-desc">• GCS Bucket: gema-storage-jakarta (Aset/Backup)</text>
+
+  <!-- Real-Time Media Plane -->
+  <rect x="1090" y="305" width="435" height="285" rx="6" fill="#0f172a" stroke="#a855f7" stroke-width="1.5" />
+  <text x="1105" y="330" font-weight="bold" font-size="13" fill="#c084fc">⚡ Real-Time Media Plane (LiveKit WebRTC SFU)</text>
+  <text x="1105" y="355" class="box-title">LiveKit Selective Forwarding Unit (SFU)</text>
+  <text x="1105" y="375" class="box-desc">• WebRTC Audio over UDP (SRTP / DTLS)</text>
+  <text x="1105" y="395" class="box-desc">• Codec Opus Mono @ 32 kbps (Bandwidth 4,25 KB/s)</text>
+  <text x="1105" y="415" class="box-desc">• Latensi Transmisi Ultra-Rendah &lt; 200 ms</text>
+  <text x="1105" y="435" class="box-desc">• Penetrasi CGNAT Seluler via STUN/TURN NAT Traversal</text>
+  <text x="1105" y="455" class="box-desc">• DataChannel: Broadcast Mute-All &amp; PTT Interkom</text>
+  <line x1="1105" y1="470" x2="1505" y2="470" stroke="#334155" />
+  <text x="1105" y="492" font-size="11" font-weight="bold" fill="#c084fc">Pemisahan Beban (Decoupled Architecture):</text>
+  <text x="1105" y="512" class="box-desc">Muatan data audio 68 Mbps ditangani langsung oleh SFU,</text>
+  <text x="1105" y="530" class="box-desc">sehingga server Cloud Run bebas dari beban bandwidth masif!</text>
+
+
+  <!-- Connecting Arrow Tier 2 -> Tier 3 -->
+  <line x1="800" y1="610" x2="800" y2="640" stroke="#38bdf8" stroke-width="2" marker-end="url(#arr-cyan)" />
+  <text x="815" y="628" class="arrow-text">Deploy / Runtime</text>
+
+
+  <!-- ================= TIER 3: CONTAINERIZATION & RUNTIME LAYER ================= -->
+  <rect x="50" y="645" width="1500" height="235" rx="8" fill="#1e293b" stroke="#334155" stroke-width="2" />
+  <text x="75" y="675" class="tier-title">3. CONTAINERIZATION &amp; RUNTIME LAYER (Multi-Environment Isolation: Production vs Staging)</text>
+  <text x="75" y="695" class="box-desc">Kontainerisasi Docker Multi-Stage Build (Node 22 + Composer 2 + PHP 8.3 FPM / Nginx Alpine) pada Google Cloud Run Serverless</text>
+
+  <!-- Production Server Box -->
+  <rect x="75" y="710" width="715" height="155" rx="6" fill="#0f172a" stroke="#22c55e" stroke-width="2" />
+  <text x="95" y="735" font-size="15" font-weight="bold" fill="#22c55e">🟢 SERVER UTAMA: Production Environment (Branch: main)</text>
+  <text x="95" y="758" class="box-title">Google Cloud Run Service: gema-app-prod</text>
+  <text x="95" y="778" class="box-desc">• URL Publik: https://gema-app-prod-157159644593.asia-southeast2.run.app</text>
+  <text x="95" y="798" class="box-desc">• Koneksi Database: Cloud SQL basis data `gema_prod` via Serverless VPC Connector</text>
+  <text x="95" y="818" class="box-desc">• Skalabilitas: Auto-scale elastis 0 hingga 50 instans kontainer (Batas Konkurensi 80 req/instans)</text>
+  <text x="95" y="838" class="box-desc">• Fungsi: Melayani operasional siaran doa umrah &amp; haji asli jemaah di Tanah Suci</text>
+
+  <!-- Staging Server Box -->
+  <rect x="810" y="710" width="715" height="155" rx="6" fill="#0f172a" stroke="#eab308" stroke-width="2" />
+  <text x="830" y="735" font-size="15" font-weight="bold" fill="#eab308">🟡 SERVER UJI COBA: Staging Environment (Branch: staging)</text>
+  <text x="830" y="758" class="box-title">Google Cloud Run Service: gema-app-staging</text>
+  <text x="830" y="778" class="box-desc">• URL Internal: https://gema-app-staging-157159644593.asia-southeast2.run.app</text>
+  <text x="830" y="798" class="box-desc">• Koneksi Database: Cloud SQL basis data `gema_staging` (Data Dummy / Uji Coba Terisolasi)</text>
+  <text x="830" y="818" class="box-desc">• Efisiensi Biaya: Scale-to-Zero (0 instans saat idle = Biaya Komputasi $0,00 saat tidak dites)</text>
+  <text x="830" y="838" class="box-desc">• Fungsi: Validasi fitur baru, QA testing, dan simulasi beban sebelum rilis ke production</text>
+
+
+  <!-- Connecting Arrow Tier 4 -> Tier 3 -->
+  <line x1="800" y1="915" x2="800" y2="885" stroke="#38bdf8" stroke-width="2" marker-end="url(#arr-cyan)" />
+  <text x="815" y="902" class="arrow-text">Automated CD Deploy</text>
+
+
+  <!-- ================= TIER 4: CI/CD AUTOMATION LAYER ================= -->
+  <rect x="50" y="920" width="1500" height="150" rx="8" fill="#1e293b" stroke="#334155" stroke-width="2" />
+  <text x="75" y="950" class="tier-title">4. CI/CD AUTOMATION (GitHub Actions Pipeline &amp; Google Artifact Registry)</text>
+  <text x="75" y="970" class="box-desc">Otomasi Integrasi Berkelanjutan &amp; Pengiriman Kode (Trigger on Git Push $\rightarrow$ Build Validation $\rightarrow$ Container Registry $\rightarrow$ Cloud Run Deploy)</text>
+
+  <!-- Pipeline Staging -->
+  <rect x="75" y="985" width="715" height="70" rx="4" fill="#0f172a" stroke="#eab308" />
+  <text x="90" y="1008" font-size="13" font-weight="bold" fill="#eab308">Workflow 1: Staging Pipeline (.github/workflows/deploy-staging.yml)</text>
+  <text x="90" y="1028" class="box-desc">Trigger: `git push origin staging` $\rightarrow$ PHP Lint &amp; Test $\rightarrow$ Docker Build $\rightarrow$ Push ke Artifact Registry $\rightarrow$ Deploy ke `gema-app-staging`</text>
+
+  <!-- Pipeline Production -->
+  <rect x="810" y="985" width="715" height="70" rx="4" fill="#0f172a" stroke="#22c55e" />
+  <text x="825" y="1008" font-size="13" font-weight="bold" fill="#22c55e">Workflow 2: Production Pipeline (.github/workflows/deploy-prod.yml)</text>
+  <text x="825" y="1028" class="box-desc">Trigger: `Pull Request Merged into main` $\rightarrow$ Security Scan $\rightarrow$ Multi-Stage Production Build $\rightarrow$ Zero-Downtime Deploy ke `gema-app-prod`</text>
+
+  <!-- Footer Info -->
+  <text x="50" y="1095" font-size="11" fill="#64748b">Catatan Desain: Arsitektur 4-Tier ini mengadopsi standar industri DevOps modern yang menyelaraskan seluruh rubrik evaluasi UTS Cloud Computing.</text>
+</svg>

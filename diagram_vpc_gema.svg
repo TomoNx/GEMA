@@ -1,0 +1,145 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1400 800" width="100%" height="100%" style="background-color: #f8fafc; font-family: 'Segoe UI', Arial, sans-serif;">
+  <defs>
+    <style>
+      .title { font-weight: bold; font-size: 22px; fill: #0f172a; }
+      .subtitle { font-size: 14px; fill: #475569; }
+      .box-title { font-weight: bold; font-size: 14px; fill: #1e293b; }
+      .box-desc { font-size: 12px; fill: #475569; line-height: 1.4; }
+      .badge { font-size: 11px; font-weight: bold; }
+      .arrow-text { font-size: 11px; font-weight: 600; fill: #1e40af; }
+    </style>
+    <!-- Arrowhead Marker -->
+    <marker id="arrow" viewBox="0 0 10 10" refX="6" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#2563eb" />
+    </marker>
+    <marker id="arrow-green" viewBox="0 0 10 10" refX="6" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#16a34a" />
+    </marker>
+    <marker id="arrow-purple" viewBox="0 0 10 10" refX="6" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#7c3aed" />
+    </marker>
+    <filter id="shadow" x="-5%" y="-5%" width="110%" height="110%">
+      <feDropShadow dx="0" dy="2" stdDeviation="3" flood-opacity="0.08" />
+    </filter>
+  </defs>
+
+  <!-- Canvas Header -->
+  <text x="50" y="45" class="title">Gambar 2.1: Topologi Segregasi Subnet Virtual Private Cloud (vpc-gema-prod)</text>
+  <text x="50" y="70" class="subtitle">Region: asia-southeast2 (Jakarta) • Arsitektur Segregasi Keamanan Multi-Tier Cloud Computing</text>
+
+  <!-- 1. ZONE: External Internet Clients -->
+  <rect x="50" y="110" width="220" height="620" rx="12" fill="#eff6ff" stroke="#93c5fd" stroke-width="2" stroke-dasharray="6,6" filter="url(#shadow)" />
+  <text x="70" y="145" font-weight="bold" font-size="15" fill="#1e40af">🌐 Internet Publik</text>
+  <text x="70" y="165" class="box-desc">Zona Jaringan Luar (Untrusted)</text>
+
+  <!-- Client Box -->
+  <rect x="70" y="200" width="180" height="150" rx="8" fill="#ffffff" stroke="#3b82f6" stroke-width="2" filter="url(#shadow)" />
+  <rect x="70" y="200" width="180" height="28" rx="8" fill="#dbeafe" />
+  <text x="85" y="219" class="box-title" fill="#1e40af">Klien di Lapangan</text>
+  <text x="85" y="245" class="box-desc" font-weight="bold">Makkah &amp; Madinah</text>
+  <text x="85" y="265" class="box-desc">• Jemaah (Subscriber)</text>
+  <text x="85" y="285" class="box-desc">• Mutawwif (Publisher)</text>
+  <text x="85" y="315" font-size="11" fill="#64748b">Operator Seluler Arab Saudi<br/>(STC, Mobily, Zain)</text>
+
+  <!-- 2. ZONE: GCP Edge & Ingress Security -->
+  <rect x="310" y="110" width="230" height="620" rx="12" fill="#fdf4ff" stroke="#f0abfc" stroke-width="2" filter="url(#shadow)" />
+  <text x="330" y="145" font-weight="bold" font-size="15" fill="#86198f">🛡️ Perimeter Ingress GCP</text>
+  <text x="330" y="165" class="box-desc">Google Edge Security &amp; Anycast</text>
+
+  <!-- Cloud Armor Box -->
+  <rect x="330" y="200" width="190" height="160" rx="8" fill="#ffffff" stroke="#c026d3" stroke-width="2" filter="url(#shadow)" />
+  <rect x="330" y="200" width="190" height="28" rx="8" fill="#fae8ff" />
+  <text x="345" y="219" class="box-title" fill="#86198f">Google Cloud Armor</text>
+  <text x="345" y="245" class="box-desc" font-weight="bold">Security Policy WAF</text>
+  <text x="345" y="265" class="box-desc">• Rate Limit: 20 &amp; 60 rpm</text>
+  <text x="345" y="285" class="box-desc">• OWASP Top 10 Core Rules</text>
+  <text x="345" y="305" class="box-desc">• Mitigasi DDoS L3/L4 Edge</text>
+  <text x="345" y="325" class="box-desc">• Geo-Filter (ID &amp; SA)</text>
+
+  <!-- Load Balancer Box -->
+  <rect x="330" y="400" width="190" height="140" rx="8" fill="#ffffff" stroke="#c026d3" stroke-width="2" filter="url(#shadow)" />
+  <rect x="330" y="400" width="190" height="28" rx="8" fill="#fae8ff" />
+  <text x="345" y="419" class="box-title" fill="#86198f">HTTPS Load Balancer</text>
+  <text x="345" y="445" class="box-desc" font-weight="bold">Global Anycast VIP</text>
+  <text x="345" y="465" class="box-desc">• TLS 1.3 Termination</text>
+  <text x="345" y="485" class="box-desc">• Google Managed SSL Cert</text>
+  <text x="345" y="505" class="box-desc">• Serverless NEG Backend</text>
+
+  <!-- 3. ZONE: Serverless Compute Tier (Cloud Run - OUTSIDE VPC) -->
+  <rect x="580" y="110" width="220" height="620" rx="12" fill="#ecfdf5" stroke="#6ee7b7" stroke-width="2" filter="url(#shadow)" />
+  <text x="600" y="145" font-weight="bold" font-size="15" fill="#065f46">⚡ Serverless Compute Tier</text>
+  <text x="600" y="165" class="box-desc">Fully Managed (Outside VPC)</text>
+
+  <!-- Cloud Run Container Box -->
+  <rect x="600" y="280" width="180" height="220" rx="8" fill="#ffffff" stroke="#059669" stroke-width="2" filter="url(#shadow)" />
+  <rect x="600" y="280" width="180" height="28" rx="8" fill="#d1fae5" />
+  <text x="615" y="299" class="box-title" fill="#065f46">Google Cloud Run</text>
+  <text x="615" y="325" class="box-desc" font-weight="bold">Laravel 12 (App &amp; API)</text>
+  <text x="615" y="345" class="box-desc">• 1 vCPU, 512 MB RAM</text>
+  <text x="615" y="365" class="box-desc">• Autoscale: 0 - 50 instans</text>
+  <text x="615" y="385" class="box-desc">• Penerbitan Token JWT</text>
+  <text x="615" y="405" class="box-desc">• In-Framework Cache (3s)</text>
+  <text x="615" y="435" class="box-desc" font-weight="bold" fill="#047857">Egress Configuration:</text>
+  <text x="615" y="455" font-size="11" fill="#047857">Private ranges routed via<br/>Serverless VPC Connector</text>
+
+  <!-- 4. ZONE: CUSTOM VPC (vpc-gema-prod) -->
+  <rect x="840" y="110" width="510" height="620" rx="12" fill="#fffbeb" stroke="#fde047" stroke-width="3" filter="url(#shadow)" />
+  <text x="860" y="145" font-weight="bold" font-size="16" fill="#854d0e">🏢 Custom VPC: vpc-gema-prod (10.10.0.0/16)</text>
+  <text x="860" y="165" class="box-desc">Isolated Private Cloud Network • Region: asia-southeast2 (Jakarta)</text>
+
+  <!-- Subnet 1: Serverless Connector Subnet -->
+  <rect x="860" y="190" width="225" height="230" rx="8" fill="#ffffff" stroke="#d97706" stroke-width="2" filter="url(#shadow)" />
+  <rect x="860" y="190" width="225" height="28" rx="8" fill="#fef3c7" />
+  <text x="872" y="209" class="box-title" fill="#92400e">Subnet VPC Connector</text>
+  <text x="872" y="235" font-size="12" font-weight="bold" fill="#b45309">CIDR: 10.10.30.0/28</text>
+  <text x="872" y="255" class="box-desc">• Range: 10.10.30.1 - .14</text>
+  <text x="872" y="275" class="box-desc">• Serverless VPC Connector</text>
+  <text x="872" y="295" class="box-desc">• Tipe: e2-micro instances</text>
+  <text x="872" y="325" font-size="11" fill="#451a03">Fungsi: Jembatan pipa aman<br/>meneruskan paket dari Cloud Run<br/>ke subnet privat database.</text>
+
+  <!-- Subnet 2: Private Database Subnet -->
+  <rect x="1105" y="190" width="225" height="230" rx="8" fill="#ffffff" stroke="#d97706" stroke-width="2" filter="url(#shadow)" />
+  <rect x="1105" y="190" width="225" height="28" rx="8" fill="#fef3c7" />
+  <text x="1117" y="209" class="box-title" fill="#92400e">Subnet Database Privat</text>
+  <text x="1117" y="235" font-size="12" font-weight="bold" fill="#b45309">CIDR: 10.10.20.0/24</text>
+  <text x="1117" y="255" class="box-desc">• IP Privat: 10.10.20.5</text>
+  <text x="1117" y="275" class="box-desc">• Google Cloud SQL MySQL 8.0</text>
+  <text x="1117" y="295" class="box-desc">• Tier: db-f1-micro, 20 GB SSD</text>
+  <text x="1117" y="315" class="box-desc">• Port: 3306 (mTLS only)</text>
+  <text x="1117" y="340" font-size="11" font-weight="bold" fill="#b91c1c">🔒 IP Publik: NONAKTIF (OFF)</text>
+  <text x="1117" y="360" font-size="11" fill="#451a03">Terisolasi 100% dari internet</text>
+
+  <!-- Subnet 3: Public Subnet with Cloud NAT -->
+  <rect x="860" y="450" width="470" height="150" rx="8" fill="#ffffff" stroke="#d97706" stroke-width="2" filter="url(#shadow)" />
+  <rect x="860" y="450" width="470" height="28" rx="8" fill="#fef3c7" />
+  <text x="872" y="469" class="box-title" fill="#92400e">Subnet Publik &amp; Egress Gateway (CIDR: 10.10.10.0/24)</text>
+  <text x="872" y="495" class="box-desc"><strong>Cloud NAT Gateway &amp; Cloud Router</strong> • Menyediakan rute keluar internet terkelola (Managed Outbound Egress)</text>
+  <text x="872" y="515" class="box-desc">• Memberikan IP Statis keluar jika ada layanan internal VPC yang butuh memanggil API eksternal.</text>
+  <text x="872" y="535" class="box-desc">• Menjaga komponen internal tetap anonim dan tidak menerima koneksi masuk (No Inbound from Internet).</text>
+
+  <!-- CONNECTING ARROWS -->
+  <!-- 1. Client to Armor -->
+  <line x1="250" y1="270" x2="330" y2="270" stroke="#2563eb" stroke-width="2" marker-end="url(#arrow)" />
+  <text x="255" y="260" class="arrow-text">HTTPS :443</text>
+
+  <!-- 2. Armor to Load Balancer -->
+  <line x1="425" y1="360" x2="425" y2="400" stroke="#7c3aed" stroke-width="2" marker-end="url(#arrow-purple)" />
+  <text x="430" y="385" font-size="10" font-weight="bold" fill="#86198f">Inspect OK</text>
+
+  <!-- 3. Load Balancer to Cloud Run -->
+  <line x1="520" y1="460" x2="600" y2="420" stroke="#2563eb" stroke-width="2" marker-end="url(#arrow)" />
+  <text x="525" y="430" class="arrow-text">Serverless NEG</text>
+
+  <!-- 4. Cloud Run to VPC Connector Subnet -->
+  <line x1="780" y1="330" x2="860" y2="300" stroke="#16a34a" stroke-width="2" stroke-dasharray="4,4" marker-end="url(#arrow-green)" />
+  <text x="785" y="305" font-size="11" font-weight="bold" fill="#047857">VPC Egress</text>
+
+  <!-- 5. VPC Connector to Cloud SQL -->
+  <line x1="1085" y1="300" x2="1105" y2="300" stroke="#16a34a" stroke-width="3" marker-end="url(#arrow-green)" />
+  <text x="1080" y="285" font-size="11" font-weight="bold" fill="#047857">mTLS :3306</text>
+
+  <!-- 6. Bottom Banner / Legend -->
+  <rect x="50" y="745" width="1300" height="35" rx="6" fill="#e2e8f0" />
+  <text x="70" y="767" font-size="12" fill="#334155"><strong>Catatan Arsitektur:</strong> Cloud Run berada di luar VPC dan terhubung ke MySQL subnet privat via Serverless VPC Connector (mTLS internal). Basis data terisolasi tanpa IP publik.</text>
+</svg>
+

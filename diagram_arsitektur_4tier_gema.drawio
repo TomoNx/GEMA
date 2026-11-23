@@ -1,0 +1,82 @@
+<mxfile host="app.diagrams.net" modified="2026-11-09T12:00:00.000Z" agent="Mozilla/5.0" version="24.0.0" type="device">
+  <diagram id="gema_architecture_white" name="Arsitektur Cloud GEMA (Putih / Transparan)">
+    <mxGraphModel dx="1200" dy="800" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1200" pageHeight="850" background="#ffffff" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+
+        <!-- 1. CLIENT LAYER -->
+        <mxCell id="c_layer" value="&lt;b&gt;&lt;font color=&quot;#0f172a&quot; style=&quot;font-size: 14px;&quot;&gt;1. CLIENT LAYER (Browser / Users)&lt;/font&gt;&lt;/b&gt;&lt;br&gt;&lt;font color=&quot;#334155&quot;&gt;HTTPS &amp;amp; WebRTC Traffic (Ports: 443, 7880 UDP/TCP)&lt;br&gt;Mutawwif (Publisher) &amp;amp; Jemaah (Subscriber) via STC / Mobily / Zain&lt;/font&gt;" style="rounded=0;whiteSpace=wrap;html=1;fillColor=none;strokeColor=#475569;strokeWidth=1.5;dashed=1;" vertex="1" parent="1">
+          <mxGeometry x="100" y="30" width="1000" height="75" as="geometry" />
+        </mxCell>
+
+        <!-- Down Arrow 1 -->
+        <mxCell id="arr1" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#2563eb;strokeWidth=2;endArrow=block;endFill=1;" edge="1" parent="1" source="c_layer" target="infra_layer">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+
+        <!-- 2. CLOUD INFRASTRUCTURE LAYER -->
+        <mxCell id="infra_layer" value="" style="rounded=0;whiteSpace=wrap;html=1;fillColor=none;strokeColor=#475569;strokeWidth=1.5;dashed=1;" vertex="1" parent="1">
+          <mxGeometry x="100" y="145" width="1000" height="395" as="geometry" />
+        </mxCell>
+        <mxCell id="infra_title" value="&lt;b&gt;&lt;font color=&quot;#0f172a&quot; style=&quot;font-size: 14px;&quot;&gt;2. CLOUD INFRASTRUCTURE LAYER (Google Cloud Platform)&lt;/font&gt;&lt;/b&gt;&lt;br&gt;&lt;font color=&quot;#334155&quot;&gt;GCP Cloud Run (Serverless), Cloud SQL MySQL 8.0 (db-f1-micro, 20GB SSD), Custom VPC &amp;amp; Cloud Armor WAF&lt;br&gt;LiveKit SFU (WebRTC Audio Relay) &amp;amp; Cloud Storage (GCS Standard Bucket)&lt;/font&gt;" style="text;html=1;strokeColor=none;fillColor=none;align=center;verticalAlign=top;whiteSpace=wrap;rounded=0;" vertex="1" parent="1">
+          <mxGeometry x="120" y="155" width="960" height="40" as="geometry" />
+        </mxCell>
+
+        <!-- 3. CONTAINERIZATION & RUNTIME LAYER -->
+        <mxCell id="runtime_box" value="" style="rounded=0;whiteSpace=wrap;html=1;fillColor=none;strokeColor=#64748b;strokeWidth=1.5;dashed=1;" vertex="1" parent="1">
+          <mxGeometry x="130" y="215" width="940" height="295" as="geometry" />
+        </mxCell>
+        <mxCell id="runtime_title" value="&lt;b&gt;&lt;font color=&quot;#0284c7&quot; style=&quot;font-size: 13px;&quot;&gt;3. CONTAINERIZATION &amp;amp; RUNTIME LAYER&lt;/font&gt;&lt;/b&gt;&lt;br&gt;&lt;font color=&quot;#475569&quot;&gt;Docker Multi-Stage Build (Node 22 + Composer 2 + PHP 8.3 FPM / Nginx)&lt;/font&gt;" style="text;html=1;strokeColor=none;fillColor=none;align=center;verticalAlign=top;whiteSpace=wrap;rounded=0;" vertex="1" parent="1">
+          <mxGeometry x="150" y="225" width="900" height="30" as="geometry" />
+        </mxCell>
+
+        <!-- Container 1: Web App -->
+        <mxCell id="box_app" value="&lt;b&gt;&lt;font color=&quot;#0f172a&quot;&gt;GEMA Web &amp;amp; API&lt;/font&gt;&lt;/b&gt;&lt;br&gt;&lt;font color=&quot;#334155&quot; style=&quot;font-size: 11px;&quot;&gt;(Laravel 12 / Nginx)&lt;br&gt;&lt;b&gt;Port 443 / 8080&lt;/b&gt;&lt;br&gt;Auto-scale 0–50&lt;/font&gt;" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#2563eb;strokeWidth=1.5;dashed=1;" vertex="1" parent="1">
+          <mxGeometry x="160" y="275" width="260" height="95" as="geometry" />
+        </mxCell>
+
+        <!-- Arrow App -> LiveKit -->
+        <mxCell id="arr_app_lk" value="JWT Token" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#7c3aed;strokeWidth=1.5;fontColor=#6d28d9;fontSize=10;endArrow=block;endFill=1;" edge="1" parent="1" source="box_app" target="box_livekit">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+
+        <!-- Container 2: LiveKit SFU -->
+        <mxCell id="box_livekit" value="&lt;b&gt;&lt;font color=&quot;#0f172a&quot;&gt;LiveKit SFU&lt;/font&gt;&lt;/b&gt;&lt;br&gt;&lt;font color=&quot;#334155&quot; style=&quot;font-size: 11px;&quot;&gt;(WebRTC Media Plane)&lt;br&gt;&lt;b&gt;Port 7880 / UDP&lt;/b&gt;&lt;br&gt;Sub-200ms Audio&lt;/font&gt;" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#7c3aed;strokeWidth=1.5;dashed=1;" vertex="1" parent="1">
+          <mxGeometry x="470" y="275" width="260" height="95" as="geometry" />
+        </mxCell>
+
+        <!-- Arrow App -> DB -->
+        <mxCell id="arr_app_db" value="MySQL mTLS" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#16a34a;strokeWidth=1.5;fontColor=#15803d;fontSize=10;endArrow=block;endFill=1;" edge="1" parent="1" source="box_app" target="box_db">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="290" y="395" />
+              <mxPoint x="910" y="395" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+
+        <!-- Container 3: Cloud SQL -->
+        <mxCell id="box_db" value="&lt;b&gt;&lt;font color=&quot;#0f172a&quot;&gt;Cloud SQL MySQL&lt;/font&gt;&lt;/b&gt;&lt;br&gt;&lt;font color=&quot;#334155&quot; style=&quot;font-size: 11px;&quot;&gt;(Relational Database)&lt;br&gt;&lt;b&gt;Port 3306 (Internal)&lt;/b&gt;&lt;br&gt;IP Publik: OFF&lt;/font&gt;" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#16a34a;strokeWidth=1.5;dashed=1;" vertex="1" parent="1">
+          <mxGeometry x="780" y="275" width="260" height="95" as="geometry" />
+        </mxCell>
+
+        <!-- Multi-environment banner -->
+        <mxCell id="multi_env" value="&lt;b&gt;&lt;font color=&quot;#0f172a&quot;&gt;[+] Multi-Environment Isolation: Production (main) vs Staging (staging)&lt;/font&gt;&lt;/b&gt;&lt;br&gt;&lt;font color=&quot;#15803d&quot;&gt;• Production (main):&lt;/font&gt;&lt;font color=&quot;#334155&quot;&gt; gema-app-prod (Port 443) &amp;amp; Database: gema_prod (Live Operasional)&lt;/font&gt;&lt;br&gt;&lt;font color=&quot;#b45309&quot;&gt;• Staging (staging):&lt;/font&gt;&lt;font color=&quot;#334155&quot;&gt; gema-app-staging (Port 8080) &amp;amp; Database: gema_staging (Scale-to-Zero $0 saat idle)&lt;/font&gt;" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#64748b;strokeWidth=1;align=left;spacingLeft=15;fontSize=11;" vertex="1" parent="1">
+          <mxGeometry x="160" y="420" width="880" height="70" as="geometry" />
+        </mxCell>
+
+        <!-- Up Arrow CI/CD -->
+        <mxCell id="arr_cicd" value="(Automated Deployment via Google Cloud Build &amp;amp; Artifact Registry)" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#2563eb;strokeWidth=2;endArrow=block;endFill=1;fontSize=11;fontColor=#1d4ed8;align=center;" edge="1" parent="1" source="cicd_layer" target="infra_layer">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+
+        <!-- 4. CI/CD AUTOMATION -->
+        <mxCell id="cicd_layer" value="&lt;b&gt;&lt;font color=&quot;#0f172a&quot; style=&quot;font-size: 14px;&quot;&gt;4. CI/CD AUTOMATION (GitHub Actions Pipeline)&lt;/font&gt;&lt;/b&gt;&lt;br&gt;&lt;font color=&quot;#334155&quot;&gt;Trigger on Git Push (staging / main) $\rightarrow$ Build Multi-Stage Docker $\rightarrow$ Push Artifact Registry $\rightarrow$ Cloud Run Automated Deploy&lt;/font&gt;" style="rounded=0;whiteSpace=wrap;html=1;fillColor=none;strokeColor=#475569;strokeWidth=1.5;dashed=1;" vertex="1" parent="1">
+          <mxGeometry x="100" y="580" width="1000" height="75" as="geometry" />
+        </mxCell>
+
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

@@ -123,6 +123,11 @@ mkdir -p /var/www/html/storage/framework/cache/data \
 chown -R www-data:www-data /var/www/html/storage /var/www/html/bootstrap/cache
 chmod -R 775 /var/www/html/storage /var/www/html/bootstrap/cache
 
+# 7. Adapt Nginx listen port for Cloud Run ($PORT)
+if [ -n "$PORT" ] && [ -f /etc/nginx/http.d/default.conf ]; then
+    sed -i "s/listen 8080;/listen ${PORT};/" /etc/nginx/http.d/default.conf
+fi
+
 echo "✨ GEMA App is ready to serve requests!"
 
 exec "$@"

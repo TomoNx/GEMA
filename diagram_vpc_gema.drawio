@@ -1,0 +1,79 @@
+<mxfile host="app.diagrams.net" modified="2026-11-09T12:00:00.000Z" agent="Mozilla/5.0" version="24.0.0" type="device">
+  <diagram id="gema_vpc_topology" name="Topologi VPC GEMA Ringkas">
+    <mxGraphModel dx="1200" dy="700" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1200" pageHeight="600" background="#ffffff" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+
+        <!-- TITLE -->
+        <mxCell id="title" value="&lt;b&gt;&lt;font style=&quot;font-size: 16px;&quot; color=&quot;#0f172a&quot;&gt;Gambar 2.1: Topologi Segregasi Subnet Virtual Private Cloud (vpc-gema-prod)&lt;/font&gt;&lt;/b&gt;&lt;br&gt;&lt;font color=&quot;#475569&quot; style=&quot;font-size: 11px;&quot;&gt;Region: asia-southeast2 (Jakarta) • Arsitektur Keamanan Jaringan Multi-Tier Cloud Computing&lt;/font&gt;" style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;whiteSpace=wrap;rounded=0;" vertex="1" parent="1">
+          <mxGeometry x="40" y="20" width="800" height="40" as="geometry" />
+        </mxCell>
+
+        <!-- 1. INTERNET PUBLIK -->
+        <mxCell id="box_internet" value="&lt;b&gt;&lt;font color=&quot;#1e40af&quot;&gt;Internet Publik&lt;/font&gt;&lt;/b&gt;&lt;br&gt;&lt;br&gt;&lt;b&gt;Klien di Lapangan&lt;/b&gt;&lt;br&gt;&lt;font color=&quot;#334155&quot; style=&quot;font-size: 11px;&quot;&gt;• Mutawwif (Publisher)&lt;br&gt;• Jemaah (Subscriber)&lt;br&gt;• STC / Mobily / Zain&lt;/font&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#eff6ff;strokeColor=#3b82f6;strokeWidth=1.5;dashed=1;align=center;arcSize=6;" vertex="1" parent="1">
+          <mxGeometry x="40" y="80" width="180" height="260" as="geometry" />
+        </mxCell>
+
+        <!-- Arrow: Internet -> Ingress -->
+        <mxCell id="arr_1" value="HTTPS :443" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#2563eb;strokeWidth=2;endArrow=block;endFill=1;fontSize=10;fontColor=#1d4ed8;align=center;" edge="1" parent="1" source="box_internet" target="box_ingress">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+
+        <!-- 2. PERIMETER INGRESS GCP -->
+        <mxCell id="box_ingress" value="&lt;b&gt;&lt;font color=&quot;#86198f&quot;&gt;Perimeter Ingress GCP&lt;/font&gt;&lt;/b&gt;&lt;br&gt;&lt;br&gt;&lt;b&gt;Cloud Armor (WAF)&lt;/b&gt;&lt;br&gt;&lt;font color=&quot;#334155&quot; style=&quot;font-size: 11px;&quot;&gt;• DDoS Protection L3/L4&lt;br&gt;• Rate Limit: 20 &amp;amp; 60 rpm&lt;br&gt;• OWASP Core Ruleset&lt;/font&gt;&lt;br&gt;&lt;br&gt;&lt;b&gt;HTTPS Load Balancer&lt;/b&gt;&lt;br&gt;&lt;font color=&quot;#334155&quot; style=&quot;font-size: 11px;&quot;&gt;• Global Anycast VIP&lt;br&gt;• Terminasi TLS 1.3&lt;br&gt;• Serverless NEG Routing&lt;/font&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#fdf4ff;strokeColor=#c026d3;strokeWidth=1.5;align=center;arcSize=6;" vertex="1" parent="1">
+          <mxGeometry x="270" y="80" width="190" height="260" as="geometry" />
+        </mxCell>
+
+        <!-- Arrow: Ingress -> Cloud Run -->
+        <mxCell id="arr_2" value="Serverless NEG" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#2563eb;strokeWidth=2;endArrow=block;endFill=1;fontSize=10;fontColor=#1d4ed8;align=center;" edge="1" parent="1" source="box_ingress" target="box_cloudrun">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+
+        <!-- 3. COMPUTE TIER (OUTSIDE VPC) -->
+        <mxCell id="box_cloudrun" value="&lt;b&gt;&lt;font color=&quot;#065f46&quot;&gt;Serverless Compute&lt;/font&gt;&lt;/b&gt;&lt;br&gt;&lt;font color=&quot;#047857&quot; style=&quot;font-size: 10px;&quot;&gt;(Terkelola di Luar VPC)&lt;/font&gt;&lt;br&gt;&lt;br&gt;&lt;b&gt;Google Cloud Run&lt;/b&gt;&lt;br&gt;&lt;font color=&quot;#334155&quot; style=&quot;font-size: 11px;&quot;&gt;• Monolith Laravel 12&lt;br&gt;• 1 vCPU, 512 MB RAM&lt;br&gt;• Auto-scale: 0–50 instans&lt;br&gt;• Scale-to-Zero saat idle&lt;br&gt;&lt;br&gt;&lt;b&gt;Rute Egress Privat:&lt;/b&gt;&lt;br&gt;Diarahkan melewati&lt;br&gt;VPC Connector&lt;/font&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ecfdf5;strokeColor=#059669;strokeWidth=1.5;align=center;arcSize=6;" vertex="1" parent="1">
+          <mxGeometry x="510" y="80" width="190" height="260" as="geometry" />
+        </mxCell>
+
+        <!-- Arrow: Cloud Run -> VPC -->
+        <mxCell id="arr_3" value="VPC Egress" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#16a34a;strokeWidth=2;dashed=1;endArrow=block;endFill=1;fontSize=10;fontColor=#15803d;align=center;" edge="1" parent="1" source="box_cloudrun" target="sub_connector">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+
+        <!-- 4. CUSTOM VPC (CONTAINER) -->
+        <mxCell id="box_vpc" value="" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#fffbeb;strokeColor=#d97706;strokeWidth=2;arcSize=4;" vertex="1" parent="1">
+          <mxGeometry x="750" y="80" width="410" height="260" as="geometry" />
+        </mxCell>
+        <mxCell id="vpc_title" value="&lt;b&gt;&lt;font color=&quot;#92400e&quot;&gt;🏢 Custom VPC: vpc-gema-prod (10.10.0.0/16)&lt;/font&gt;&lt;/b&gt;&lt;br&gt;&lt;font color=&quot;#78350f&quot; style=&quot;font-size: 10px;&quot;&gt;Region: asia-southeast2 (Jakarta) • Isolasi Total Tanpa Akses Inbound Internet&lt;/font&gt;" style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=top;whiteSpace=wrap;rounded=0;" vertex="1" parent="1">
+          <mxGeometry x="765" y="90" width="380" height="30" as="geometry" />
+        </mxCell>
+
+        <!-- Subnet Connector -->
+        <mxCell id="sub_connector" value="&lt;b&gt;Subnet VPC Connector&lt;/b&gt;&lt;br&gt;&lt;font color=&quot;#b45309&quot; style=&quot;font-size: 10px;&quot;&gt;CIDR: 10.10.30.0/28 (IP: .1 – .14)&lt;/font&gt;&lt;br&gt;&lt;font color=&quot;#334155&quot; style=&quot;font-size: 10px;&quot;&gt;• Serverless VPC Access Connector&lt;br&gt;• Jembatan paket privat ke MySQL&lt;/font&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#d97706;strokeWidth=1.5;align=left;spacingLeft=8;arcSize=6;" vertex="1" parent="1">
+          <mxGeometry x="765" y="125" width="180" height="95" as="geometry" />
+        </mxCell>
+
+        <!-- Subnet Database -->
+        <mxCell id="sub_db" value="&lt;b&gt;&lt;font color=&quot;#16a34a&quot;&gt;Subnet Basis Data Privat&lt;/font&gt;&lt;/b&gt;&lt;br&gt;&lt;font color=&quot;#15803d&quot; style=&quot;font-size: 10px;&quot;&gt;CIDR: 10.10.20.0/24 (IP: 10.10.20.5)&lt;/font&gt;&lt;br&gt;&lt;b&gt;Cloud SQL MySQL 8.0&lt;/b&gt;&lt;br&gt;&lt;font color=&quot;#334155&quot; style=&quot;font-size: 10px;&quot;&gt;• Tier: db-f1-micro, 20 GB SSD&lt;br&gt;• Port 3306 (mTLS Only)&lt;br&gt;&lt;b&gt;&lt;font color=&quot;#b91c1c&quot;&gt;🔒 IP Publik: NONAKTIF (OFF)&lt;/font&gt;&lt;/b&gt;&lt;/font&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#16a34a;strokeWidth=2;align=left;spacingLeft=8;arcSize=6;" vertex="1" parent="1">
+          <mxGeometry x="965" y="125" width="180" height="95" as="geometry" />
+        </mxCell>
+
+        <!-- Arrow: Connector -> DB -->
+        <mxCell id="arr_4" value=":3306" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#16a34a;strokeWidth=2;endArrow=block;endFill=1;fontSize=10;fontColor=#15803d;align=center;" edge="1" parent="1" source="sub_connector" target="sub_db">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+
+        <!-- Subnet NAT / Egress -->
+        <mxCell id="sub_nat" value="&lt;b&gt;Subnet Publik &amp;amp; Egress Gateway (CIDR: 10.10.10.0/24)&lt;/b&gt;&lt;br&gt;&lt;font color=&quot;#334155&quot; style=&quot;font-size: 10px;&quot;&gt;• &lt;b&gt;Cloud NAT Gateway:&lt;/b&gt; Rute keluar satu arah (Outbound Egress) ke internet jika komponen internal butuh API eksternal.&lt;br&gt;• Menutup 100% seluruh koneksi masuk dari internet luar (&lt;b&gt;No Inbound Access&lt;/b&gt;).&lt;/font&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#d97706;strokeWidth=1.5;align=left;spacingLeft=8;arcSize=6;" vertex="1" parent="1">
+          <mxGeometry x="765" y="235" width="380" height="90" as="geometry" />
+        </mxCell>
+
+        <!-- FOOTER NOTE -->
+        <mxCell id="note" value="&lt;b&gt;Prinsip Desain VPC:&lt;/b&gt; Cloud Run (Serverless) berada di luar VPC dan mengakses Cloud SQL di subnet privat via Serverless VPC Access Connector. Basis data terisolasi total dari internet tanpa IP publik." style="rounded=1;whiteSpace=wrap;html=1;fillColor=#f1f5f9;strokeColor=#cbd5e1;strokeWidth=1;align=left;spacingLeft=10;fontSize=10;fontColor=#334155;arcSize=4;" vertex="1" parent="1">
+          <mxGeometry x="40" y="355" width="1120" height="35" as="geometry" />
+        </mxCell>
+
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>
