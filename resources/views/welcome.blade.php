@@ -3,108 +3,173 @@
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>GEMA - Real-Time Audio Streaming Umrah & Haji</title>
+    <title>GEMA - Panduan Suara Ibadah Umrah & Haji</title>
 
     <!-- Fonts -->
     <link rel="preconnect" href="https://fonts.bunny.net">
-    <link href="https://fonts.bunny.net/css?family=figtree:400,500,600,700&display=swap" rel="stylesheet" />
+    <link href="https://fonts.bunny.net/css?family=plus-jakarta-sans:400,500,600,700&display=swap" rel="stylesheet" />
 
     <!-- Tailwind CSS (CDN Fallback + Vite) -->
     <script src="https://cdn.tailwindcss.com"></script>
     @if (file_exists(public_path('build/manifest.json')))
         @vite(['resources/css/app.css', 'resources/js/app.js'])
     @endif
+
+    <style>
+        body {
+            font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+        }
+    </style>
 </head>
-<body class="bg-gradient-to-b from-green-800 to-green-950 min-h-screen text-gray-100 font-sans flex flex-col justify-between">
-    <!-- Navbar -->
-    <header class="w-full max-w-6xl mx-auto px-6 py-6 flex items-center justify-between">
-        <div class="flex items-center gap-3">
-            <span class="text-3xl">🕌</span>
-            <div>
-                <h1 class="text-2xl font-bold tracking-tight text-white">GEMA</h1>
-                <p class="text-xs text-green-200">Umrah & Haji Real-Time Audio</p>
-            </div>
-        </div>
-        <nav class="flex items-center gap-4">
-            @auth
-                <a href="{{ route('dashboard') }}" class="px-4 py-2 rounded-lg bg-green-600 hover:bg-green-500 text-white font-medium text-sm transition">
-                    Buka Dashboard
-                </a>
-            @else
-                <a href="{{ route('login') }}" class="px-4 py-2 rounded-lg bg-white/10 hover:bg-white/20 text-white font-medium text-sm backdrop-blur transition border border-white/20">
-                    Login Guide
-                </a>
-            @endauth
-        </nav>
-    </header>
+<body class="bg-[#F8F7F3] text-zinc-900 min-h-screen flex flex-col justify-between antialiased selection:bg-emerald-800 selection:text-white">
 
-    <!-- Hero Content -->
-    <main class="w-full max-w-4xl mx-auto px-6 py-12 flex-1 flex flex-col justify-center">
-        <div class="text-center mb-10">
-            <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-green-700/50 border border-green-500/30 text-green-200 text-xs mb-4">
-                <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
-                WebRTC SFU Ultra-Low Latency (~120ms)
-            </div>
-            <h2 class="text-3xl sm:text-5xl font-extrabold text-white tracking-tight leading-tight mb-4">
-                Bimbingan Audio Manasik & Doa Langsung ke Jamaah
-            </h2>
-            <p class="text-base sm:text-lg text-green-100/90 max-w-2xl mx-auto">
-                Solusi audio streaming jernih tanpa alat receiver terpisah. Muthawwif menyiarkan bimbingan audio dan teks doa, jamaah mendengarkan langsung dari ponsel.
-            </p>
-        </div>
-
-        <!-- Portals: Guide & Jamaah -->
-        <div class="grid grid-cols-1 md:grid-cols-2 gap-6 max-w-3xl mx-auto w-full">
-            <!-- Portal Jamaah -->
-            <div class="bg-white/95 rounded-2xl p-6 text-gray-900 shadow-xl border border-green-200">
-                <div class="flex items-center gap-3 mb-4">
-                    <span class="text-3xl">🎧</span>
-                    <div>
-                        <h3 class="text-xl font-bold text-green-900">Portal Jamaah</h3>
-                        <p class="text-xs text-gray-500">Mendengarkan siaran Muthawwif</p>
-                    </div>
+    <!-- Top Navigation -->
+    <header class="w-full border-b border-stone-200 bg-white">
+        <div class="max-w-3xl mx-auto px-5 py-4 flex items-center justify-between gap-4">
+            <a href="{{ url('/') }}" class="flex items-center gap-3 focus:outline-none focus-visible:ring-4 focus-visible:ring-emerald-700/40 rounded-lg">
+                <div class="w-10 h-10 rounded-lg bg-[#115E3B] text-white flex items-center justify-center font-bold text-lg shrink-0" aria-hidden="true">
+                    G
                 </div>
-                <p class="text-sm text-gray-600 mb-4">
-                    Punya kode atau slug room dari Muthawwif? Masukkan di bawah untuk langsung terhubung ke room:
-                </p>
-                <form onsubmit="event.preventDefault(); const slug = document.getElementById('roomSlugInput').value.trim(); if(slug) window.location.href='/room/' + slug;" class="space-y-3">
-                    <input id="roomSlugInput" type="text" placeholder="Masukkan slug / kode room..." class="w-full px-4 py-2.5 rounded-lg border border-gray-300 focus:ring-2 focus:ring-green-600 focus:outline-none text-sm" required>
-                    <button type="submit" class="w-full py-2.5 rounded-lg bg-green-700 hover:bg-green-800 text-white font-semibold text-sm transition shadow">
-                        Masuk Room Siaran →
-                    </button>
-                </form>
-            </div>
-
-            <!-- Portal Guide / Muthawwif -->
-            <div class="bg-white/10 backdrop-blur-md rounded-2xl p-6 text-white shadow-xl border border-white/20 flex flex-col justify-between">
                 <div>
-                    <div class="flex items-center gap-3 mb-4">
-                        <span class="text-3xl">🎙️</span>
-                        <div>
-                            <h3 class="text-xl font-bold text-white">Portal Guide</h3>
-                            <p class="text-xs text-green-200">Muthawwif & Tour Leader</p>
-                        </div>
-                    </div>
-                    <p class="text-sm text-green-100/90 mb-4">
-                        Buat room siaran, bagikan QR code ke jamaah, kontrol mikrofon (Push-to-Talk), dan ganti bacaan doa secara real-time.
-                    </p>
+                    <span class="block text-xl font-bold tracking-tight text-zinc-900 leading-none">GEMA</span>
+                    <span class="block text-sm text-zinc-600 mt-0.5">Panduan Suara Manasik</span>
                 </div>
+            </a>
+
+            <nav aria-label="Navigasi Pemandu">
                 @auth
-                    <a href="{{ route('dashboard') }}" class="w-full py-2.5 rounded-lg bg-emerald-500 hover:bg-emerald-600 text-white font-semibold text-sm text-center transition shadow block">
-                        Buka Dashboard Guide →
+                    <a href="{{ route('dashboard') }}" class="inline-flex items-center justify-center min-h-[48px] px-5 py-2.5 rounded-xl bg-[#115E3B] hover:bg-[#0D4A2E] text-white font-semibold text-base transition focus:outline-none focus-visible:ring-4 focus-visible:ring-emerald-700/40">
+                        Dasbor Pemandu
                     </a>
                 @else
-                    <a href="{{ route('login') }}" class="w-full py-2.5 rounded-lg bg-white text-green-900 hover:bg-green-50 font-semibold text-sm text-center transition shadow block">
-                        Login sebagai Guide →
+                    <a href="{{ route('login') }}" class="inline-flex items-center justify-center min-h-[48px] px-4 py-2.5 rounded-xl border-2 border-stone-300 bg-white hover:bg-stone-100 text-zinc-800 font-semibold text-base transition focus:outline-none focus-visible:ring-4 focus-visible:ring-emerald-700/40">
+                        Masuk Pemandu
+                    </a>
+                @endauth
+            </nav>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="w-full max-w-3xl mx-auto px-5 py-8 sm:py-12 flex-1">
+
+        <!-- Hero Heading (Plain, Honest, High Contrast) -->
+        <section class="mb-8">
+            <h1 class="text-3xl sm:text-4xl font-bold text-zinc-900 tracking-tight leading-snug mb-3">
+                Dengarkan Suara dan Doa Pemandu Langsung dari Ponsel
+            </h1>
+            <p class="text-lg text-zinc-700 leading-relaxed">
+                Tidak perlu memasang aplikasi tambahan atau membuat akun. Cukup masukkan kode ruangan dari pemandu ibadah Anda untuk mulai mendengarkan.
+            </p>
+        </section>
+
+        <!-- Primary Action Card: Portal Jemaah (Elderly-First, High Contrast, Large Targets) -->
+        <section aria-labelledby="jemaah-heading" class="bg-white rounded-2xl border-2 border-[#115E3B] p-6 sm:p-8 shadow-sm mb-8">
+            <div class="mb-5">
+                <h2 id="jemaah-heading" class="text-2xl font-bold text-[#115E3B]">
+                    Untuk Jemaah
+                </h2>
+                <p class="text-base text-zinc-700 mt-1">
+                    Masukkan kode ruangan yang diberikan oleh pemandu (mutawwif).
+                </p>
+            </div>
+
+            <form id="joinRoomForm" novalidate class="space-y-4">
+                <div>
+                    <label for="roomSlugInput" class="block text-base font-semibold text-zinc-900 mb-2">
+                        Kode Ruangan
+                    </label>
+                    <input
+                        id="roomSlugInput"
+                        name="slug"
+                        type="text"
+                        inputmode="text"
+                        autocomplete="off"
+                        autocapitalize="none"
+                        spellcheck="false"
+                        placeholder="Contoh: maktab-104"
+                        aria-describedby="roomSlugHelp roomSlugError"
+                        class="w-full min-h-[56px] px-4 py-3 rounded-xl border-2 border-stone-400 bg-white text-zinc-900 placeholder:text-zinc-500 text-xl font-medium focus:border-[#115E3B] focus:outline-none focus:ring-4 focus:ring-emerald-700/20"
+                        required
+                    >
+                    <p id="roomSlugHelp" class="text-sm text-zinc-600 mt-2">
+                        Jika sudah memindai kode QR dari pemandu, Anda akan masuk otomatis tanpa perlu mengetik.
+                    </p>
+                    <p id="roomSlugError" role="alert" class="hidden text-base font-medium text-red-700 mt-2">
+                        Mohon ketik kode ruangan terlebih dahulu.
+                    </p>
+                </div>
+
+                <button
+                    type="submit"
+                    class="w-full min-h-[56px] px-6 py-3.5 rounded-xl bg-[#115E3B] hover:bg-[#0D4A2E] active:bg-[#093822] text-white font-bold text-xl transition focus:outline-none focus-visible:ring-4 focus-visible:ring-emerald-700/40 cursor-pointer"
+                >
+                    Masuk ke Ruangan Suara
+                </button>
+            </form>
+        </section>
+
+        <!-- Secondary Section: Portal Pemandu (Quiet, Clear Separation) -->
+        <section aria-labelledby="guide-heading" class="bg-stone-100 rounded-2xl border border-stone-300 p-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+            <div>
+                <h2 id="guide-heading" class="text-lg font-bold text-zinc-900">
+                    Anda Pemandu Ibadah (Mutawwif)?
+                </h2>
+                <p class="text-base text-zinc-700 mt-1">
+                    Buat ruangan siaran, bagikan kode QR ke jemaah, dan tampilkan bacaan doa.
+                </p>
+            </div>
+            <div class="shrink-0">
+                @auth
+                    <a href="{{ route('dashboard') }}" class="inline-flex items-center justify-center w-full sm:w-auto min-h-[52px] px-6 py-3 rounded-xl bg-zinc-900 hover:bg-zinc-800 text-white font-semibold text-base transition focus:outline-none focus-visible:ring-4 focus-visible:ring-zinc-700/40">
+                        Buka Dasbor Pemandu
+                    </a>
+                @else
+                    <a href="{{ route('login') }}" class="inline-flex items-center justify-center w-full sm:w-auto min-h-[52px] px-6 py-3 rounded-xl border-2 border-zinc-800 bg-white hover:bg-zinc-900 hover:text-white text-zinc-900 font-semibold text-base transition focus:outline-none focus-visible:ring-4 focus-visible:ring-zinc-700/40">
+                        Masuk sebagai Pemandu
                     </a>
                 @endauth
             </div>
-        </div>
+        </section>
+
     </main>
 
     <!-- Footer -->
-    <footer class="w-full text-center py-6 text-xs text-green-300/80">
-        &copy; {{ date('Y') }} GEMA — Arsitektur Cloud Computing Real-Time Audio Streaming Umrah & Haji
+    <footer class="w-full border-t border-stone-200 bg-white">
+        <div class="max-w-3xl mx-auto px-5 py-5 text-sm text-zinc-600 text-center">
+            &copy; {{ date('Y') }} GEMA. Panduan Suara Ibadah Umrah dan Haji.
+        </div>
     </footer>
+
+    <script>
+        (function () {
+            const form = document.getElementById('joinRoomForm');
+            const input = document.getElementById('roomSlugInput');
+            const errorEl = document.getElementById('roomSlugError');
+
+            form.addEventListener('submit', function (event) {
+                event.preventDefault();
+                const slug = input.value.trim();
+
+                if (!slug) {
+                    errorEl.classList.remove('hidden');
+                    input.setAttribute('aria-invalid', 'true');
+                    input.focus();
+                    return;
+                }
+
+                errorEl.classList.add('hidden');
+                input.removeAttribute('aria-invalid');
+                window.location.href = '/room/' + encodeURIComponent(slug);
+            });
+
+            input.addEventListener('input', function () {
+                if (!errorEl.classList.contains('hidden') && input.value.trim()) {
+                    errorEl.classList.add('hidden');
+                    input.removeAttribute('aria-invalid');
+                }
+            });
+        })();
+    </script>
 </body>
 </html>
