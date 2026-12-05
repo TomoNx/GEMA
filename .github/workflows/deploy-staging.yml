@@ -95,4 +95,7 @@ jobs:
             --cpu 1 \
             --memory 512Mi \
             --update-env-vars "APP_ENV=staging,APP_DEBUG=true,DB_CONNECTION=mysql,DB_DATABASE=gema_staging" \
+            --network=default \
+            --subnet=default \
+            --vpc-egress=private-ranges-only \
             --add-cloudsql-instances ${{ secrets.DB_SOCKET_PROD }}
