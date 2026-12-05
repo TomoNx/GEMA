@@ -25,24 +25,24 @@
 
     <!-- Top Navigation -->
     <header class="w-full border-b border-stone-200 bg-white">
-        <div class="max-w-3xl mx-auto px-5 py-4 flex items-center justify-between gap-4">
-            <a href="{{ url('/') }}" class="flex items-center gap-3 focus:outline-none focus-visible:ring-4 focus-visible:ring-emerald-700/40 rounded-lg">
+        <div class="max-w-3xl mx-auto px-4 sm:px-5 py-3.5 sm:py-4 flex items-center justify-between gap-3">
+            <a href="{{ url('/') }}" class="flex items-center gap-2.5 sm:gap-3 min-w-0 focus:outline-none focus-visible:ring-4 focus-visible:ring-emerald-700/40 rounded-lg">
                 <div class="w-10 h-10 rounded-lg bg-[#115E3B] text-white flex items-center justify-center font-bold text-lg shrink-0" aria-hidden="true">
                     G
                 </div>
-                <div>
+                <div class="min-w-0">
                     <span class="block text-xl font-bold tracking-tight text-zinc-900 leading-none">GEMA</span>
-                    <span class="block text-sm text-zinc-600 mt-0.5">Panduan Suara Manasik</span>
+                    <span class="block text-xs sm:text-sm text-zinc-600 mt-0.5 truncate">Panduan Suara Manasik</span>
                 </div>
             </a>
 
-            <nav aria-label="Navigasi Pemandu">
+            <nav aria-label="Navigasi Pemandu" class="shrink-0">
                 @auth
-                    <a href="{{ route('dashboard') }}" class="inline-flex items-center justify-center min-h-[48px] px-5 py-2.5 rounded-xl bg-[#115E3B] hover:bg-[#0D4A2E] text-white font-semibold text-base transition focus:outline-none focus-visible:ring-4 focus-visible:ring-emerald-700/40">
+                    <a href="{{ route('dashboard') }}" class="inline-flex items-center justify-center whitespace-nowrap min-h-[44px] sm:min-h-[48px] px-3.5 sm:px-5 py-2 rounded-xl bg-[#115E3B] hover:bg-[#0D4A2E] active:scale-[0.99] text-white font-semibold text-sm sm:text-base transition focus:outline-none focus-visible:ring-4 focus-visible:ring-emerald-700/40">
                         Dasbor Pemandu
                     </a>
                 @else
-                    <a href="{{ route('login') }}" class="inline-flex items-center justify-center min-h-[48px] px-4 py-2.5 rounded-xl border-2 border-stone-300 bg-white hover:bg-stone-100 text-zinc-800 font-semibold text-base transition focus:outline-none focus-visible:ring-4 focus-visible:ring-emerald-700/40">
+                    <a href="{{ route('login') }}" class="inline-flex items-center justify-center whitespace-nowrap min-h-[44px] sm:min-h-[48px] px-3.5 sm:px-4 py-2 rounded-xl border-2 border-stone-300 bg-white hover:bg-stone-100 active:scale-[0.99] text-zinc-800 font-semibold text-sm sm:text-base transition focus:outline-none focus-visible:ring-4 focus-visible:ring-emerald-700/40">
                         Masuk Pemandu
                     </a>
                 @endauth
@@ -51,20 +51,20 @@
     </header>
 
     <!-- Main Content -->
-    <main class="w-full max-w-3xl mx-auto px-5 py-8 sm:py-12 flex-1">
+    <main class="w-full max-w-3xl mx-auto px-4 sm:px-5 py-6 sm:py-10 flex-1">
 
         <!-- Hero Heading (Plain, Honest, High Contrast) -->
-        <section class="mb-8">
-            <h1 class="text-3xl sm:text-4xl font-bold text-zinc-900 tracking-tight leading-snug mb-3">
+        <section class="mb-6 sm:mb-8">
+            <h1 class="text-[clamp(1.65rem,4.5vw,2.25rem)] font-bold text-zinc-900 tracking-tight leading-snug mb-2.5 sm:mb-3">
                 Dengarkan Suara dan Doa Pemandu Langsung dari Ponsel
             </h1>
-            <p class="text-lg text-zinc-700 leading-relaxed">
+            <p class="text-base sm:text-lg text-zinc-700 leading-relaxed">
                 Tidak perlu memasang aplikasi tambahan atau membuat akun. Cukup masukkan kode ruangan dari pemandu ibadah Anda untuk mulai mendengarkan.
             </p>
         </section>
 
         <!-- Primary Action Card: Portal Jemaah (Elderly-First, High Contrast, Large Targets) -->
-        <section aria-labelledby="jemaah-heading" class="bg-white rounded-2xl border-2 border-[#115E3B] p-6 sm:p-8 shadow-sm mb-8">
+        <section aria-labelledby="jemaah-heading" class="bg-white rounded-2xl border-2 border-[#115E3B] p-5 sm:p-8 shadow-sm mb-6 sm:mb-8">
             <div class="mb-5">
                 <h2 id="jemaah-heading" class="text-2xl font-bold text-[#115E3B]">
                     Untuk Jemaah
