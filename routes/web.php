@@ -11,9 +11,9 @@ Route::get('/', function () {
 
 // Public Pilgrim Routes
 Route::get('/room/{slug}', [RoomController::class, 'showEntry'])->name('room.entry');
-Route::post('/room/{slug}', [RoomController::class, 'processEntry'])->name('room.process');
+Route::post('/room/{slug}', [RoomController::class, 'processEntry'])->middleware('throttle:20,1')->name('room.process');
 Route::get('/room/{slug}/live', [RoomController::class, 'showLive'])->name('room.live');
-Route::get('/api/room/{slug}/prayer', [RoomController::class, 'getCurrentPrayer'])->name('room.prayer');
+Route::get('/api/room/{slug}/prayer', [RoomController::class, 'getCurrentPrayer'])->middleware('throttle:60,1')->name('room.prayer');
 
 // Authenticated Guide Routes
 Route::middleware(['auth', 'verified'])->group(function () {

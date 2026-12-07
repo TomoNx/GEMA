@@ -85,14 +85,17 @@ class RoomController extends Controller
     }
 
     /**
-     * API: Get current prayer for room
+     * API: Get current prayer for room (Cached to mitigate high-concurrency polling)
      */
     public function getCurrentPrayer(string $slug)
     {
-        $room = Room::where('slug', $slug)->with('currentPrayer')->firstOrFail();
+        $prayer = \Illuminate\Support\Facades\Cache::remember("room:{$slug}:prayer", 3, function () use ($slug) {
+            $room = Room::where('slug', $slug)->with('currentPrayer')->first();
+            return $room ? $room->currentPrayer : null;
+        });
 
         return response()->json([
-            'prayer' => $room->currentPrayer,
+            'prayer' => $prayer,
         ]);
     }
 }
