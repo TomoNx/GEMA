@@ -3,7 +3,7 @@
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>GEMAS - Panduan Suara Ibadah Umrah & Haji</title>
+    <title>GEMA - Panduan Suara Ibadah Umrah & Haji</title>
 
     <!-- Fonts -->
     <link rel="preconnect" href="https://fonts.bunny.net">
@@ -31,7 +31,7 @@
                     G
                 </div>
                 <div class="min-w-0">
-                    <span class="block text-xl font-bold tracking-tight text-zinc-900 leading-none">GEMA</span>
+                    <span class="block text-xl font-bold tracking-tight text-zinc-900 leading-none">GEMAS</span>
                     <span class="block text-xs sm:text-sm text-zinc-600 mt-0.5 truncate">Panduan Suara Manasik</span>
                 </div>
             </a>
